@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Eftekhar Azahar</title>
+<meta name="description" content="Md. Eftekhar Azahar, Cloud Support & Operations Engineer in Dhaka. ITSM, NOC, incident and SLA management on 24x7 telecom production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --ok: #059669;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120; --surface: #111a2e; --text: #e2e8f0; --muted: #94a3b8;
+      --line: #1e293b; --accent: #60a5fa; --accent-soft: #172554; --ok: #34d399;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1120; --surface: #111a2e; --text: #e2e8f0; --muted: #94a3b8;
+    --line: #1e293b; --accent: #60a5fa; --accent-soft: #172554; --ok: #34d399;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, sans-serif; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 640px) { .wrap { padding: 0 32px; } }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 700; text-decoration: none; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 2px; align-items: center; }
+  .links a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+    padding: 6px 10px; border-radius: 8px;
+  }
+  .links a:hover { color: var(--text); background: var(--line); }
+  .theme-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 15px; margin-left: 6px;
+  }
+  @media (max-width: 720px) { .links a.hide-sm { display: none; } }
+
+  /* Hero */
+  .hero { padding-top: 72px; padding-bottom: 72px; display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.5fr 1fr; padding-top: 96px; padding-bottom: 96px; } }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;
+    color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1 {
+    font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -.035em;
+    font-weight: 700; margin: 20px 0 12px;
+  }
+  .role { font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; color: var(--accent); margin-bottom: 16px; }
+  .lead { font-size: clamp(16px, 2vw, 18px); color: var(--muted); max-width: 600px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 12px 22px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); transition: transform .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .photo {
+    justify-self: center; width: min(320px, 80vw); aspect-ratio: 4 / 5;
+    border-radius: 24px; overflow: hidden; background: var(--surface);
+    border: 1px solid var(--line); box-shadow: var(--shadow); position: relative;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+  h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.025em; margin-bottom: 32px; }
+
+  .about { display: grid; gap: 40px; }
+  @media (min-width: 860px) { .about { grid-template-columns: 1.3fr 1fr; } }
+  .about p { color: var(--muted); margin-bottom: 16px; font-size: 17px; }
+  .about p strong { color: var(--text); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .stat b { display: block; font-size: 30px; letter-spacing: -.02em; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  .skills { display: grid; gap: 16px; }
+  @media (min-width: 700px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .skills { grid-template-columns: repeat(3, 1fr); } }
+  .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .skill-group h3 { font-size: 16px; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--line); margin-left: 6px; }
+  .item { position: relative; padding: 0 0 44px 28px; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before {
+    content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  }
+  .item .when { font-size: 13px; color: var(--muted); }
+  .item h3 { font-size: 19px; margin: 2px 0 2px; }
+  .item .org { color: var(--accent); font-weight: 600; font-size: 15px; }
+  .item .ctx { color: var(--muted); font-size: 14px; font-style: italic; margin-bottom: 10px; }
+  .item h4 { font-size: 15px; margin: 16px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .item h4 small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .item ul { color: var(--muted); padding-left: 18px; max-width: 760px; }
+  .item li { margin-bottom: 4px; }
+
+  /* Cards */
+  .grid { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .grid.three { grid-template-columns: repeat(3, 1fr); } .grid.two { grid-template-columns: repeat(2, 1fr); } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+    display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .card .icon {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 18px; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 8px; line-height: 1.35; }
+  .card p { color: var(--muted); font-size: 15px; flex: 1; }
+  .card .chips { margin-top: 18px; }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; }
+  .card .foot span { color: var(--muted); }
+  .card .foot a { text-decoration: none; color: var(--accent); font-weight: 600; }
+  .card .foot a:hover { text-decoration: underline; }
+  .cert .issuer { font-size: 13px; color: var(--muted); }
+  .cert.progress .icon { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+
+  .edu { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .edu .card { flex: 1; min-width: 260px; }
+
+  .contact { text-align: center; }
+  .contact h2 { margin-bottom: 12px; }
+  .contact .lead { margin: 0 auto 32px; }
+  .socials { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .socials a {
+    text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted);
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .socials a:hover { color: var(--text); }
+  footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">eftekhar<span>.</span></a>
+    <div class="links">
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects" class="hide-sm">Projects</a>
+      <a href="#certifications" class="hide-sm">Certifications</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="tag">Dhaka, Bangladesh (UTC+6)</span>
+    <h1>Md. Eftekhar Azahar</h1>
+    <div class="role">Cloud Support &amp; Operations Engineer</div>
+    <p class="lead">I keep 24x7 telecom production running. ITSM, NOC, incident and SLA management, now giving L1 PaaS support on Huawei Cloud Stack.</p>
+    <div class="meta mono">
+      <span>ITSM</span><span>·</span><span>NOC</span><span>·</span><span>Incident &amp; SLA</span><span>·</span><span>Linux · Python · SQL</span>
+    </div>
+    <div class="cta">
+      <a href="#experience" class="btn primary">View experience</a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="photo.jpg" alt="Portrait of Md. Eftekhar Azahar" width="320" height="400">
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow mono">// about</div>
+    <h2>About me</h2>
+    <div class="about reveal">
+      <div>
+        <p>I'm a cloud support and operations engineer with <strong>3 years in 24x7 telecom production</strong>. I now give L1 PaaS support at <strong>Huawei</strong> on a telecom operator's private cloud.</p>
+        <p>Before that I spent nearly three years at <strong>Wipro</strong> on the Grameenphone account. Grameenphone is Bangladesh's largest mobile operator, with 80M+ subscribers. I worked in ITSM/NOC operations and billing (BSS) application support.</p>
+        <p>I like turning incidents into process: escalation matrices, SLA report templates, runbooks and RCA write-ups that help the next on-call engineer.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3 yrs</b><span>24x7 telecom production</span></div>
+        <div class="stat"><b>98%</b><span>SLA compliance, current role</span></div>
+        <div class="stat"><b>10+</b><span>Critical outages handled</span></div>
+        <div class="stat"><b>80M+</b><span>Subscribers on supported systems</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow mono">// skills</div>
+    <h2>What I work with</h2>
+    <div class="skills reveal">
+      <div class="skill-group">
+        <h3>Cloud operations</h3>
+        <div class="chips"><span class="chip">Huawei Cloud Stack</span><span class="chip">ECS (≈ AWS EC2)</span><span class="chip">Security groups</span><span class="chip">Golden images</span><span class="chip">Monitoring &amp; alarms</span><span class="chip">Health checks</span><span class="chip">Log triage</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Incident &amp; service management</h3>
+        <div class="chips"><span class="chip">Incident / Problem / Change</span><span class="chip">Service requests</span><span class="chip">Escalation workflows</span><span class="chip">SLA reporting</span><span class="chip">MTTR / MTBF</span><span class="chip">RCA &amp; CAPA</span><span class="chip">Runbooks &amp; SOPs</span><span class="chip">ITIL 4</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Systems &amp; scripting</h3>
+        <div class="chips"><span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">PL/pgSQL</span><span class="chip">FastAPI</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Ticketing tools</h3>
+        <div class="chips"><span class="chip">JIRA</span><span class="chip">ManageEngine ServiceDesk Plus</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="chips"><span class="chip">Bangla, native</span><span class="chip">English, professional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow mono">// experience</div>
+    <h2>Experience</h2>
+    <div class="timeline reveal">
+      <div class="item">
+        <div class="when mono">Aug 2026 — Present</div>
+        <h3>Cloud PaaS Engineer (L1)</h3>
+        <div class="org">Huawei · Cloud Managed Services · Dhaka</div>
+        <div class="ctx">Managed services for a telecom operator's private cloud on Huawei Cloud Stack</div>
+        <ul>
+          <li>Handled 10+ critical outages with 98% SLA compliance across all tickets, escalating to L2/L3 and R&amp;D teams.</li>
+          <li>Built SLA report templates for incident, request and change management, approved for SLA reporting.</li>
+          <li>Monitor the PaaS layer: alarm handling, health checks and first-line incident response.</li>
+          <li>Write incident reports (RCA, CAPA, MTTR/MTBF) and SLA calculation worksheets for customer review.</li>
+          <li>Defined PaaS SLA dashboard requirements and service request categories after finding missing data fields.</li>
+          <li>Provision ECS instances, security groups and golden images; update L1 runbooks and SOPs.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="when mono">May 2023 — Dec 2025</div>
+        <h3>System Engineer</h3>
+        <div class="org">Wipro IT Services Bangladesh Ltd. · Dhaka</div>
+        <div class="ctx">Client: Grameenphone, Bangladesh's largest mobile operator (80M+ subscribers)</div>
+        <h4>ITSM / NOC Operations <small class="mono">Jan 2025 — Dec 2025</small></h4>
+        <ul>
+          <li>Designed the ITSM escalation matrix workflow and created the SLA and incident report forms.</li>
+          <li>Handled incidents and support tickets in JIRA and ManageEngine ServiceDesk Plus in 24x7 production.</li>
+          <li>Produced operational KPI reports on SLA compliance, MTTR/MTBF and incident severity tiers.</li>
+          <li>Wrote support procedures and knowledge-sharing documentation for the team.</li>
+        </ul>
+        <h4>Billing Operations (BSS) Application Support <small class="mono">May 2023 — Jan 2025</small></h4>
+        <ul>
+          <li>Resolved user-reported issues in the production billing system through data validation and troubleshooting.</li>
+          <li>Supported billing platform maintenance, deployments, release validation, launches and post-release support.</li>
+          <li>Reconciled billing data to trace discrepancies and reported findings to billing operations.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="when mono">Jan 2020 — Mar 2020</div>
+        <h3>Software Intern</h3>
+        <div class="org">E-Business Soft Solution Ltd. · Dhaka</div>
+        <ul>
+          <li>Developed and debugged internal software modules and supported requirement analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow mono">// projects</div>
+    <h2>Projects</h2>
+    <div class="grid three">
+      <article class="card reveal">
+        <div class="icon mono">SQL</div>
+        <h3>SQL Operations Toolkit</h3>
+        <p>SLA and MTTR/MTBF reporting views built over ~2,400 test tickets.</p>
+        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">PL/pgSQL</span></div>
+        <div class="foot"><a href="https://github.com/eftekhar-azahar" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon mono">%</div>
+        <h3>SLA Calculation Engine</h3>
+        <p>Calculates SLA compliance across business hours, holidays and paused time.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">pytest</span></div>
+        <div class="foot"><a href="https://github.com/eftekhar-azahar" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon mono">$_</div>
+        <h3>Bash Ops Scripts &amp; IT Ops Templates</h3>
+        <p>Health, disk and log check scripts, plus incident, RCA and change templates.</p>
+        <div class="chips"><span class="chip">Bash</span><span class="chip">Linux</span><span class="chip">ITSM</span></div>
+        <div class="foot"><a href="https://github.com/eftekhar-azahar" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow mono">// certifications</div>
+    <h2>Certifications &amp; training</h2>
+    <div class="grid three">
+      <article class="card cert progress reveal">
+        <div class="icon">◔</div>
+        <h3>ITIL 4 Foundation</h3>
+        <p class="issuer">IT service management</p>
+        <div class="foot"><span>In progress</span></div>
+      </article>
+      <article class="card cert reveal">
+        <div class="icon">✓</div>
+        <h3>The Complete SQL Bootcamp: Go from Zero to Hero</h3>
+        <p class="issuer">Udemy · Jose Portilla, Pierian Training</p>
+        <div class="foot"><span class="mono">2025</span><a href="https://www.udemy.com/certificate/UC-0c80961c-ec0d-476f-a4cb-b71dab29a861/" target="_blank" rel="noopener">Verify →</a></div>
+      </article>
+      <article class="card cert reveal">
+        <div class="icon">✓</div>
+        <h3>The Complete FastAPI Course With OAuth &amp; JWT Authentication</h3>
+        <p class="issuer">Udemy · Ashutosh Pawar</p>
+        <div class="foot"><span class="mono">2025</span><a href="https://www.udemy.com/certificate/UC-ece63078-f92e-48be-aff8-d106cf998739/" target="_blank" rel="noopener">Verify →</a></div>
+      </article>
+      <article class="card cert reveal">
+        <div class="icon">✓</div>
+        <h3>Bash Scripting and Shell Programming (Linux Command Line)</h3>
+        <p class="issuer">Udemy · Jason Cannon</p>
+        <div class="foot"><span class="mono">2024</span><a href="https://www.udemy.com/certificate/UC-c3a27505-2509-4e5d-a0c5-1c3393cecd60/" target="_blank" rel="noopener">Verify →</a></div>
+      </article>
+      <article class="card cert reveal">
+        <div class="icon">✓</div>
+        <h3>Generative AI for Beginners</h3>
+        <p class="issuer">Udemy · Aakriti E-Learning Academy</p>
+        <div class="foot"><span></span><a href="https://www.udemy.com/certificate/UC-e3e3f98e-74b0-4594-97ec-44cc3f6d7c4d/" target="_blank" rel="noopener">Verify →</a></div>
+      </article>
+      <article class="card cert reveal">
+        <div class="icon">✓</div>
+        <h3>Blockchain Technology</h3>
+        <p class="issuer">Creative IT Institute, Dhaka</p>
+        <div class="foot"><span class="mono">2024</span><a href="https://certificate.citsmp.com/?certificate_id=BC-22110204" target="_blank" rel="noopener">Verify →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow mono">// education</div>
+    <h2>Education</h2>
+    <div class="edu reveal">
+      <article class="card">
+        <div class="icon">🎓</div>
+        <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+        <p>Bangladesh Army University of Engineering &amp; Technology (BAUET)</p>
+        <div class="foot"><span class="mono">2022</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow mono">// contact</div>
+    <h2>Let's talk</h2>
+    <p class="lead">Open to cloud support, operations and service management roles. The fastest way to reach me is email.</p>
+    <a href="mailto:eftekharazahar@gmail.com" class="btn primary">eftekharazahar@gmail.com</a>
+    <div class="socials">
+      <a href="https://linkedin.com/in/eftekhar-azahar" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/eftekhar-azahar" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Md. Eftekhar Azahar · Dhaka, Bangladesh</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle (remembered per browser)
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
