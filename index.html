@@ -422,7 +422,8 @@
 </footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
   // Theme toggle (remembered per browser)
   const root = document.documentElement;
@@ -440,6 +441,18 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Edit mode: open the site with ?edit at the end of the address.
+  if (/[?&]edit\b/.test(location.search)) {
+    const load = src => new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = src; s.setAttribute('data-editor', ''); s.onload = ok; s.onerror = fail;
+      document.body.appendChild(s);
+    });
+    load('https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js')
+      .then(() => load('editor.js'))
+      .catch(() => alert('Edit mode could not load. Check your internet connection and reload.'));
+  }
 </script>
 </body>
 </html>
